@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panama Bank – Educational Demo</title>
+  <style>
+    :root {
+      --primary: #00695c;
+      --primary-dark: #004d40;
+      --light: #f5f5f5;
+      --gray: #e0e0e0;
+      --dark: #263238;
+      --success: #2e7d32;
+      --danger: #c62828;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    header h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    header p  { font-size: 0.9rem; opacity: 0.9; }
+    .content { padding: 20px 16px; }
+    h2 { font-size: 1.35rem; margin: 0 0 16px; color: var(--primary-dark); }
+    label { display: block; margin: 0 0 6px; font-weight: 500; font-size: 0.95rem; }
+    input, button {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      border: 1px solid var(--gray);
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,105,92,0.15);
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .toggle-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .toggle-link:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+    .message {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .success { background: #e8f5e9; color: var(--success); }
+    .error   { background: #ffebee; color: var(--danger); }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    #user-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      background: #eee;
+    }
+    .balance-box {
+      background: #e0f2f1;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 20px 0;
+    }
+    .balance-box .amount {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray);
+    }
+    th { background: #f8f9fa; font-weight: 600; }
+    .positive { color: var(--success); }
+    .negative { color: var(--danger); }
+    .center { text-align: center; color: #777; padding: 30px 0; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Panama Bank</h1>
+    <p>Educational Demo • USD Accounts</p>
+  </header>
+
+  <div class="content">
+
+    <!-- ── LOGIN ──────────────────────────────────────────────── -->
+    <div id="login-screen">
+      <h2>Sign In</h2>
+      <form id="frm-login">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" required autocomplete="email" placeholder="you@example.com"/>
+
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" required autocomplete="current-password"/>
+
+        <button type="submit">Sign In</button>
+      </form>
+
+      <p style="margin-top:16px; text-align:center;">
+        Don't have an account? <span class="toggle-link" id="to-register">Create one</span>
+      </p>
+
+      <div id="login-msg" class="message"></div>
+    </div>
+
+    <!-- ── REGISTER ───────────────────────────────────────────── -->
+    <div id="register-screen" class="hidden">
+      <h2>Create Account</h2>
+      <form id="frm-register">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" required placeholder="Juan Pérez"/>
+
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" required autocomplete="email" placeholder="you@example.com"/>
+
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" required minlength="6" autocomplete="new-password"/>
+
+        <label for="reg-id">ID / Passport Number</label>
+        <input type="text" id="reg-id" required placeholder="PE-12345678"/>
+
+        <label for="reg-passport">Upload Passport Photo</label>
+        <input type="file" id="reg-passport" accept="image/jpeg,image/png" required/>
+
+        <button type="submit">Create Account</button>
+      </form>
+
+      <p style="margin-top:16px; text-align:center;">
+        Already registered? <span class="toggle-link" id="to-login">Sign in</span>
+      </p>
+
+      <div id="register-msg" class="message"></div>
+    </div>
+
+    <!-- ── DASHBOARD ──────────────────────────────────────────── -->
+    <div id="dashboard-screen" class="hidden">
+      <div class="profile-header">
+        <img id="user-photo" src="" alt="Profile"/>
+        <div>
+          <div style="font-size:1.25rem; font-weight:600;" id="user-name">—</div>
+          <div style="color:#555; font-size:0.9rem;" id="user-id">—</div>
+        </div>
+      </div>
+
+      <div class="balance-box">
+        <div>Account Balance</div>
+        <div class="amount">$<span id="user-balance">0.00</span></div>
+      </div>
+
+      <h2>Recent Transactions</h2>
+      <table id="tx-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="center hidden" id="no-tx-msg">No transactions yet</div>
+
+      <button id="btn-logout" style="margin-top:28px;">Sign Out</button>
+    </div>
+
+  </div>
+</div>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+  const SUPABASE_URL  = 'https://sdefqninxwqsximgmgca.supabase.co'
+  const SUPABASE_KEY  = 'sb_publishable_-8j-Gt4OiJFWcL2R2bhJsw_Siznvz52'
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
+
+  // ── Helpers ───────────────────────────────────────────────
+  const $ = id => document.getElementById(id)
+  const show = id => $(id).classList.remove('hidden')
+  const hide = id => $(id).classList.add('hidden')
+
+  function showMessage(elId, text, type = 'error') {
+    const el = $(elId)
+    el.textContent = text
+    el.className = 'message ' + (type === 'success' ? 'success' : 'error')
+    el.style.display = 'block'
+  }
+
+  function formatDate(iso) {
+    return new Date(iso).toLocaleString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric',
+      hour: 'numeric', minute: '2-digit', hour12: true
+    })
+  }
+
+  // ── Navigation ────────────────────────────────────────────
+  $('to-register').onclick = () => { hide('login-screen'); show('register-screen') }
+  $('to-login').onclick    = () => { hide('register-screen'); show('login-screen') }
+
+  // ── REGISTER ──────────────────────────────────────────────
+  $('frm-register').onsubmit = async e => {
+    e.preventDefault()
+    const btn = e.target.querySelector('button')
+    btn.disabled = true
+
+    try {
+      const email    = $('reg-email').value.trim()
+      const password = $('reg-password').value
+      const name     = $('reg-name').value.trim()
+      const id_text  = $('reg-id').value.trim()
+      const file     = $('reg-passport').files[0]
+
+      if (!file) throw new Error("Please upload a passport photo")
+
+      // 1. Sign up
+      const { data: { user }, error: signUpErr } = await supabase.auth.signUp({ email, password })
+      if (signUpErr) throw signUpErr
+      if (!user) throw new Error("Signup did not return a user")
+
+      // 2. Upload photo
+      const ext = file.name.split('.').pop().toLowerCase()
+      const path = `\( {user.id}/ \){crypto.randomUUID()}.${ext}`
+
+      const { error: uploadErr } = await supabase.storage
+        .from('passports')
+        .upload(path, file, { contentType: file.type })
+
+      if (uploadErr) throw uploadErr
+
+      // 3. Create profile
+      const { error: profileErr } = await supabase
+        .from('profiles')
+        .insert({ user_id: user.id, name, id_text, passport_path: path, balance: 0 })
+
+      if (profileErr) throw profileErr
+
+      showMessage('register-msg', "Account created! You can now sign in.", 'success')
+      setTimeout(() => {
+        hide('register-screen')
+        show('login-screen')
+        $('frm-register').reset()
+      }, 2200)
+
+    } catch (err) {
+      showMessage('register-msg', err.message || "Registration failed", 'error')
+    } finally {
+      btn.disabled = false
+    }
+  }
+
+  // ── LOGIN ─────────────────────────────────────────────────
+  $('frm-login').onsubmit = async e => {
+    e.preventDefault()
+    const btn = e.target.querySelector('button')
+    btn.disabled = true
+
+    try {
+      const email    = $('login-email').value.trim()
+      const password = $('login-password').value
+
+      const { data: { user }, error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) throw error
+      if (!user) throw new Error("Login failed")
+
+      // Demo notification
+      console.log(`[DEMO] Access alert → ${email} • ${new Date().toISOString()}`)
+      alert("Demo: Access notification email would be sent now.")
+
+      await loadDashboard(user.id)
+
+      hide('login-screen')
+      show('dashboard-screen')
+      $('frm-login').reset()
+
+    } catch (err) {
+      showMessage('login-msg', err.message || "Invalid credentials", 'error')
+    } finally {
+      btn.disabled = false
+    }
+  }
+
+  // ── LOAD DASHBOARD ────────────────────────────────────────
+  async function loadDashboard(userId) {
+    try {
+      // Profile
+      const { data: profile, error: pErr } = await supabase
+        .from('profiles')
+        .select('name, id_text, passport_path, balance')
+        .eq('user_id', userId)
+        .maybeSingle()
+
+      if (pErr) throw pErr
+      if (!profile) throw new Error("Profile not found")
+
+      $('user-name').textContent    = profile.name || 'User'
+      $('user-id').textContent      = profile.id_text || '—'
+      $('user-balance').textContent = Number(profile.balance || 0).toFixed(2)
+
+      if (profile.passport_path) {
+        const { data } = supabase.storage.from('passports').getPublicUrl(profile.passport_path)
+        $('user-photo').src = data.publicUrl
+      }
+
+      // Transactions
+      const { data: txs, error: txErr } = await supabase
+        .from('transactions')
+        .select('created_at, amount, description')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+
+      if (txErr) throw txErr
+
+      const tbody = $('tx-table').querySelector('tbody')
+      tbody.innerHTML = ''
+
+      if (!txs?.length) {
+        show('no-tx-msg')
+        return
+      }
+
+      hide('no-tx-msg')
+
+      txs.forEach(tx => {
+        const tr = document.createElement('tr')
+        const amtClass = tx.amount >= 0 ? 'positive' : 'negative'
+        const sign = tx.amount >= 0 ? '+' : ''
+        tr.innerHTML = `
+          <td>${formatDate(tx.created_at)}</td>
+          <td class="\( {amtClass}"> \){sign}$${Math.abs(tx.amount).toFixed(2)}</td>
+          <td>${tx.description || '—'}</td>
+        `
+        tbody.appendChild(tr)
+      })
+
+    } catch (err) {
+      alert("Cannot load dashboard:\n" + err.message)
+    }
+  }
+
+  // ── LOGOUT ────────────────────────────────────────────────
+  $('btn-logout').onclick = async () => {
+    await supabase.auth.signOut()
+    hide('dashboard-screen')
+    show('login-screen')
+    $('user-photo').src = ''
+  }
+
+  // Auto-login check (convenience for testing)
+  supabase.auth.getSession().then(({ data }) => {
+    if (data.session?.user) {
+      loadDashboard(data.session.user.id)
+      hide('login-screen')
+      show('dashboard-screen')
+    }
+  })
+</script>
+</body>
+</html>
